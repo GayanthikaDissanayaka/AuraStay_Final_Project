@@ -1,0 +1,136 @@
+/* ==========================================================================
+   AuraStay Admin – design tokens
+   The ONLY file that may contain raw colour values. Everything else uses var().
+   Palette matches the guest app (AuraStay/constants/brand.ts): teal + gold,
+   on a soft teal-tinted canvas instead of plain white.
+   Contrast (WCAG): text on surface 16:1, muted 6.9:1, subtle 5.2:1,
+   white on primary 5.5:1, sidebar text 9:1, every badge pair >= 5:1.
+   ========================================================================== */
+:root {
+  /* Surfaces (tinted, not pure white) */
+  --color-bg: #e3edeb;
+  --color-surface: #f5f9f8;
+  --color-surface-muted: #eaf2f0;
+  --color-surface-hover: #ddede9;
+  --color-border: #d0e0dc;
+  --color-border-strong: #b4cac5;
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-subtle: #556274;
+  --color-text-inverse: #ffffff;
+
+  /* Primary (AuraStay teal) */
+  --color-primary: #0f766e;
+  --color-primary-hover: #0b5f58;
+  --color-primary-soft: #d6eee9;
+  --color-primary-soft-text: #0b5f58;
+  --color-primary-border: #a9d6ce;
+  --color-focus-ring: rgba(15, 118, 110, 0.35);
+
+  /* Accent (AuraStay gold) */
+  --color-accent: #d4af37;
+  --color-accent-soft: #f6ecc4;
+  --color-accent-text: #6b5312;
+
+  /* Sidebar (dark teal, like the app's header) */
+  --color-sidebar-bg: #0a2d2a;
+  --color-sidebar-border: #134440;
+  --color-sidebar-divider: #1d4d48;
+  --color-sidebar-text: #b7d0cc;
+  --color-sidebar-text-hover: #ffffff;
+  --color-sidebar-hover: #12423e;
+  --color-sidebar-active-bg: #0f766e;
+  --color-sidebar-active-text: #ffffff;
+  --color-sidebar-logo-text: #062220;
+
+  /* Status – pastel background + dark text + soft border */
+  --color-success-bg: #e1f4e9;
+  --color-success-text: #1d6b45;
+  --color-success-border: #b9e5cc;
+  --color-success-solid: #1d6b45;
+
+  --color-warning-bg: #fdf1d3;
+  --color-warning-text: #8a5300;
+  --color-warning-border: #f6dc9b;
+  --color-warning-solid: #e0a21b;
+
+  --color-danger-bg: #fbe9e8;
+  --color-danger-text: #b42318;
+  --color-danger-border: #f7c5c0;
+  --color-danger-solid: #c2362b;
+  --color-danger-hover: #a52d23;
+
+  --color-info-bg: #e3ecfb;
+  --color-info-text: #2851b8;
+  --color-info-border: #c7d7f8;
+
+  --color-neutral-bg: #e6ecec;
+  --color-neutral-text: #475467;
+  --color-neutral-border: #d0dad9;
+
+  --color-purple-bg: #ede8fc;
+  --color-purple-text: #5b3cc4;
+  --color-purple-border: #d9cdfb;
+
+  --color-orange-bg: #fdebd9;
+  --color-orange-text: #9a3c00;
+  --color-orange-border: #fbd3ad;
+
+  /* Charts (teal + gold first, then soft distinguishable hues) */
+  --chart-1: #14918a;
+  --chart-2: #d4af37;
+  --chart-3: #5b8def;
+  --chart-4: #e7837b;
+  --chart-5: #9b87e6;
+  --chart-6: #4fb88b;
+  --chart-grid: #cfdfdb;
+  --chart-axis: #556274;
+
+  /* Overlays & shadows (teal-tinted) */
+  --color-overlay: rgba(6, 34, 32, 0.5);
+  --color-hero-overlay: rgba(6, 34, 32, 0.58);
+  --color-hero-text: #ffffff;
+  --color-hero-muted: #e2ece9;
+  --shadow-sm: 0 1px 2px rgba(10, 45, 42, 0.07);
+  --shadow-md: 0 2px 8px rgba(10, 45, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(10, 45, 42, 0.16);
+
+  /* Shape */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Layout */
+  --sidebar-width: 232px;
+  --sidebar-rail-width: 72px;
+  --header-height: 64px;
+  --page-gutter: 24px;
+  --transition: 0.18s ease;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}

@@ -1,0 +1,205 @@
+rules_version = '2';
+
+// PROPOSED stricter rules — NOT deployed. firebase.json still points at firestore.rules.
+//
+// Before deploying:
+//   1. Create staff/{uid} (any fields) in the Firebase Console for every admin-panel account,
+//      otherwise staff lose access to the admin data.
+//   2. Run scripts/backfill-booked-rooms.mjs so existing bookings keep blocking their rooms.
+//   3. Expect the admin Signup page's duplicate NIC/name/phone check to stop working: it reads
+//      other users' profiles before signing in, which these rules (correctly) refuse.
+//   4. Test on the emulator, then deploy with: firebase deploy --only firestore:rules
+//      after pointing firebase.json "rules" at this file.
+//
+// Who is who:
+//   staff  = a document exists at staff/{uid}. Create these in the Firebase
+//            Console (or Admin SDK) for every admin-panel account BEFORE deploying;
+//            the apps can never create or change them.
+//   guest  = any other signed-in user (email/password or anonymous).
+//
+// Guests may create their own records and read only their own data. Staff may
+// read and manage everything the admin panel uses.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isStaff() {
+      return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function createsOwn(field) { return signedIn() && request.resource.data[field] == request.auth.uid; }
+    function readsOwn(field) { return signedIn() && resource.data[field] == request.auth.uid; }
+    function facility(id) { return get(/databases/$(database)/documents/facilities/$(id)).data; }
+
+    // ---- Accounts ---------------------------------------------------------
+    match /staff/{uid} {
+      allow read: if isSelf(uid) || isStaff();
+      allow write: if false; // Console / Admin SDK only
+    }
+
+    match /users/{uid} {
+      // Guests can't give themselves elevated roles
+      function safeRole() {
+        return !('role' in request.resource.data) || request.resource.data.role in ['guest', 'user'];
+      }
+      allow read: if isSelf(uid) || isStaff();
+      allow create, update: if (isSelf(uid) && safeRole()) || isStaff();
+      allow delete: if isStaff();
+    }
+
+    // ---- Public catalogue -------------------------------------------------
+    match /hotels/{hotelId} {
+      allow read: if true;
+      allow create: if isSelf(hotelId) || isStaff(); // Register.js creates hotels/{ownUid}
+      allow update, delete: if isSelf(hotelId) || isStaff();
+    }
+
+    match /menuItems/{id} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    match /facilities/{id} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    // Bookable rooms per hotel (Admin > Hotel Management > Rooms)
+    match /hotelRooms/{id} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    // Guest Services list (Admin > Service Requests > Guest Services List)
+    match /serviceCatalog/{id} {
+      allow read: if signedIn();
+      allow write: if isStaff();
+    }
+
+    // ---- Room bookings ----------------------------------------------------
+    match /bookings/{id} {
+      allow read: if readsOwn('userId') || isStaff();
+      allow create: if isStaff() || (
+        createsOwn('userId') && createsOwn('guestId')
+        && request.resource.data.status == 'Confirmed'
+        && request.resource.data.paymentStatus == 'pending'
+      );
+      allow update, delete: if isStaff();
+    }
+
+    // Room + dates only (no personal data), so any signed-in guest can check availability
+    match /bookedRooms/{bookingId} {
+      allow read: if signedIn();
+      allow create: if isStaff() || (
+        signedIn()
+        && request.resource.data.keys().hasOnly(['hotelId', 'roomNumber', 'checkIn', 'checkOut', 'status', 'createdAt'])
+        && request.resource.data.status == 'Confirmed'
+        // must be written together with the guest's own booking of the same id
+        && getAfter(/databases/$(database)/documents/bookings/$(bookingId)).data.userId == request.auth.uid
+      );
+      allow update, delete: if isStaff();
+    }
+
+    match /reservations/{id} {
+      allow create: if isStaff() || createsOwn('guestId');
+      allow read, update, delete: if isStaff();
+    }
+
+    match /guests/{guestId} {
+      allow read: if isSelf(guestId) || isStaff();
+      allow create, update: if isSelf(guestId) || isStaff();
+      allow delete: if isStaff();
+    }
+
+    // ---- Food orders ------------------------------------------------------
+    match /restaurantOrders/{id} {
+      allow read: if readsOwn('guestId') || isStaff();
+      allow create: if isStaff() || (createsOwn('guestId') && request.resource.data.status == 'Pending');
+      allow update, delete: if isStaff();
+    }
+
+    match /orders/{id} {
+      allow read: if readsOwn('guestId') || isStaff();
+      allow create: if isStaff() || createsOwn('guestId');
+      allow update, delete: if isStaff();
+    }
+
+    // ---- In-stay service requests ----------------------------------------
+    match /serviceRequests/{id} {
+      allow read: if readsOwn('guestId') || isStaff();
+      allow create: if isStaff() || createsOwn('guestId');
+      allow update, delete: if isStaff();
+    }
+
+    match /guestRequests/{id} {
+      allow create: if isStaff() || createsOwn('guestId');
+      allow read, update, delete: if isStaff();
+    }
+
+    match /maintenanceRequests/{id} {
+      allow create: if isStaff() || createsOwn('guestId');
+      allow read, update, delete: if isStaff();
+    }
+
+    match /requests/{id} {
+      allow create: if isStaff() || createsOwn('guestId');
+      allow read, update, delete: if isStaff();
+    }
+
+    // ---- Facility bookings -----------------------------------------------
+    match /facilityBookings/{id} {
+      function validBooking() {
+        let b = request.resource.data;
+        let f = facility(b.facilityId);
+        return f.active == true
+          && b.status == 'Confirmed'
+          && b.partySize is int && b.partySize >= 1 && b.partySize <= f.capacity
+          && b.startHour is int && b.endHour is int
+          && b.startHour >= f.openHour && b.endHour <= f.closeHour
+          && b.endHour > b.startHour && b.endHour - b.startHour <= f.maxHours
+          && b.start is timestamp && b.start > request.time;
+      }
+      allow read: if readsOwn('guestId') || isStaff();
+      allow create: if isStaff() || (createsOwn('guestId') && validBooking());
+      allow update, delete: if isStaff();
+    }
+
+    // Per-hour totals. A guest may only add exactly the people of a booking they
+    // are creating in the same transaction, and never beyond the facility capacity.
+    match /facilitySlots/{slotId} {
+      function addsOwnNewBooking(before) {
+        let s = request.resource.data;
+        let bookingPath = /databases/$(database)/documents/facilityBookings/$(s.lastBookingId);
+        let b = getAfter(bookingPath).data;
+        return !exists(bookingPath)
+          && b.guestId == request.auth.uid
+          && b.facilityId == s.facilityId && b.date == s.date
+          && b.startHour <= s.hour && s.hour < b.endHour
+          && s.booked == before + b.partySize;
+      }
+      function withinCapacity() {
+        let s = request.resource.data;
+        return s.booked is int && s.booked >= 0
+          && s.capacity == facility(s.facilityId).capacity
+          && s.booked <= s.capacity;
+      }
+      allow read: if signedIn();
+      allow create: if withinCapacity() && (isStaff() || (signedIn() && addsOwnNewBooking(0)));
+      allow update: if withinCapacity()
+        && request.resource.data.facilityId == resource.data.facilityId
+        && request.resource.data.date == resource.data.date
+        && request.resource.data.hour == resource.data.hour
+        && (isStaff() || (signedIn() && addsOwnNewBooking(resource.data.booked)));
+      allow delete: if isStaff();
+    }
+
+    // ---- Staff-only operational data -------------------------------------
+    match /{collection}/{id} {
+      allow read, write: if isStaff() && collection in [
+        'rooms', 'notifications', 'payments', 'schedule', 'tasks', 'laundry', 'supplies',
+        'lostItems', 'equipment', 'preventiveMaintenance', 'maintenanceTeam', 'emergencyAlerts',
+        'reviews', 'hotelSettings'
+      ];
+    }
+  }
+}

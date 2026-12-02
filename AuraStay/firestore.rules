@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Shared by the mobile app and the admin panel. Mobile guests without an
+// account get an anonymous session (ensureSignedIn), admins sign in with
+// email/password, so every legitimate client is signed in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

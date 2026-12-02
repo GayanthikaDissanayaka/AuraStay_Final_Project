@@ -1,0 +1,25 @@
+{
+  "trained_at": "2026-11-11T09:20:12+00:00",
+  "rows": 10000,
+  "guests": 500,
+  "inputs": 129,
+  "sklearn_version": "1.9.1",
+  "left_out_inputs": [
+    "guest_rating_after_visit"
+  ],
+  "taste_inputs": [
+    "taste_match",
+    "distance_km",
+    "preferred_room_view"
+  ],
+  "test_unseen_guests": {
+    "accuracy": 0.6053,
+    "precision": 0.651,
+    "recall": 0.7077,
+    "f1": 0.6782,
+    "auc": 0.6597
+  },
+  "auc_without_taste_inputs": 0.6674,
+  "auc_gain_from_taste_inputs": -0.0078,
+  "learned_taste": false
+}

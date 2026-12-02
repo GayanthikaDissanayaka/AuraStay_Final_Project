@@ -1,0 +1,151 @@
+/* Dashboard (index route component; the layout shows the hero instead, see FEATURES.md §0)
+   Scoped to .dashboard so nothing leaks into other pages. Colours from tokens.css. */
+.dashboard-loading,
+.dashboard-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 80px var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.dashboard-loading .spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-primary-soft);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: dash-spin 0.8s linear infinite;
+}
+
+@keyframes dash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dashboard-error .error-icon {
+  font-size: var(--text-2xl);
+  color: var(--color-danger-text);
+}
+
+.dashboard-error .retry-btn {
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-text);
+}
+
+.dashboard .stats-grid,
+.dashboard .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
+}
+
+.dashboard .stat-card,
+.dashboard .metric-card,
+.dashboard .revenue-section,
+.dashboard .activities-section,
+.dashboard .welcome-section {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard .stat-icon,
+.dashboard .metric-icon {
+  font-size: var(--text-xl);
+}
+
+.dashboard .stat-value,
+.dashboard .metric-value {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.dashboard .stat-label,
+.dashboard .metric-label,
+.dashboard .date-display,
+.dashboard .activity-time,
+.dashboard .activity-room,
+.dashboard .no-activities {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.dashboard .stars {
+  color: var(--color-warning-text);
+}
+
+.dashboard .chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 200px;
+}
+
+.dashboard .bar-wrapper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.dashboard .bar {
+  width: 70%;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--chart-1);
+}
+
+.dashboard .bar-label {
+  margin-top: 4px;
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+.dashboard .bar-tooltip {
+  display: none;
+  position: absolute;
+  top: -24px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: var(--text-xs);
+}
+
+.dashboard .bar-wrapper:hover .bar-tooltip {
+  display: block;
+}
+
+.dashboard .activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dashboard .activity-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}

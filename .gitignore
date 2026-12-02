@@ -1,0 +1,25 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+**/config/serviceAccountKey.json
+serviceAccountKey.json
+*.pem
+*.key
+
+# Dependencies, caches, and generated builds
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.expo/
+**/.expo/
+**/build/
+**/dist/
+**/coverage/
+
+# Local editor and operating-system files
+.vscode/
+.DS_Store

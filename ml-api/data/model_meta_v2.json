@@ -1,0 +1,44 @@
+{
+  "trained_at": "2026-11-24T22:00:10",
+  "rows": 100000,
+  "metrics": {
+    "train_accuracy": 0.7038,
+    "test_accuracy": 0.7001,
+    "majority_baseline_accuracy": 0.6823,
+    "test_accuracy_minus_majority": 0.0178,
+    "train_auc": 0.8523,
+    "test_auc": 0.8303,
+    "test_precision_at_5": 0.5223,
+    "baseline_precision_at_5": 0.357,
+    "most_popular_precision_at_5": 0.3352
+  },
+  "cv_auc_mean": 0.8295,
+  "cv_auc_std": 0.003,
+  "sklearn": "1.9.1",
+  "features": [
+    "nationality",
+    "trip_purpose",
+    "travel_companion",
+    "preferred_activity",
+    "budget",
+    "weather",
+    "season",
+    "attraction_type",
+    "difficulty_level",
+    "guest_age",
+    "distance_km",
+    "attraction_rating",
+    "popularity_score",
+    "estimated_cost_lkr",
+    "family_friendly",
+    "wheelchair_accessible",
+    "average_visit_duration_hours",
+    "same_region",
+    "tag_match"
+  ],
+  "evaluation": {
+    "split": "guest-grouped",
+    "majority_class_label": 0,
+    "popular_baseline_order": "popularity_score descending; attraction_rating breaks ties"
+  }
+}

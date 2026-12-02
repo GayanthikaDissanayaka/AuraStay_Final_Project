@@ -1,0 +1,341 @@
+/* Menu Management – scoped to .menu-management, colours from tokens.css */
+.menu-management {
+  color: var(--color-text);
+}
+
+/* ---- Header ------------------------------------------------------------ */
+.menu-management .menu-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.menu-management .menu-header h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.menu-management .menu-header h1 .lucide {
+  color: var(--color-primary);
+}
+
+.menu-management .menu-header p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.menu-management .add-btn,
+.menu-management .save-btn,
+.menu-management .cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background var(--transition);
+}
+
+.menu-management .add-btn,
+.menu-management .save-btn {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.menu-management .add-btn:hover,
+.menu-management .save-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.menu-management .cancel-btn {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.menu-management .cancel-btn:hover {
+  background: var(--color-surface-muted);
+}
+
+/* ---- Inline food form -------------------------------------------------- */
+.menu-management .food-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  animation: menu-slide-down 0.25s ease;
+}
+
+@keyframes menu-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-management .food-form h2,
+.menu-management .food-form h4,
+.menu-management .food-form textarea,
+.menu-management .food-form .allergy-container,
+.menu-management .food-form > label,
+.menu-management .food-form input[type="file"],
+.menu-management .food-form > p,
+.menu-management .food-form .preview-image {
+  grid-column: 1 / -1;
+}
+
+.menu-management .food-form h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.menu-management .food-form h2 .lucide {
+  color: var(--color-primary);
+}
+
+.menu-management .food-form h4,
+.menu-management .food-form > label {
+  margin-bottom: -6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.menu-management .food-form input:not([type="checkbox"]):not([type="file"]),
+.menu-management .food-form select,
+.menu-management .food-form textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.menu-management .food-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.menu-management .food-form input:focus,
+.menu-management .food-form select:focus,
+.menu-management .food-form textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.menu-management .food-form input[type="file"] {
+  font-size: var(--text-sm);
+}
+
+.menu-management .food-form > p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.menu-management .allergy-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.menu-management .allergy-container label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-management .allergy-container label:has(input:checked) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-soft-text);
+}
+
+.menu-management .allergy-container input {
+  accent-color: var(--color-primary);
+}
+
+.menu-management .preview-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* ---- Success toast ----------------------------------------------------- */
+.menu-management .success-popup {
+  position: fixed;
+  top: calc(var(--header-height) + var(--space-4));
+  right: var(--space-5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-success-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: menu-popup 0.3s ease;
+}
+
+@keyframes menu-popup {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.menu-management .check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.menu-management .success-popup p {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* ---- Table ------------------------------------------------------------- */
+.menu-management .menu-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: var(--text-sm);
+}
+
+.menu-management .menu-table th {
+  padding: 10px var(--space-3);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-management .menu-table td {
+  padding: 10px var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.menu-management .menu-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.menu-management .menu-table tbody tr:hover td {
+  background: var(--color-surface-muted);
+}
+
+.menu-management .food-image {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.menu-management .edit-btn,
+.menu-management .delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  margin: 2px 4px 2px 0;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu-management .edit-btn {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-soft-text);
+}
+
+.menu-management .edit-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.menu-management .delete-btn {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-text);
+}
+
+.menu-management .delete-btn:hover {
+  background: var(--color-danger-solid);
+  color: var(--color-text-inverse);
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+@media (max-width: 760px) {
+  .menu-management .menu-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-management .food-form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+
+  .menu-management .success-popup {
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+  }
+}

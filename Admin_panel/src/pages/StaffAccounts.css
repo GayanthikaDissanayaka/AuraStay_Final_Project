@@ -1,0 +1,40 @@
+.staff-accounts-page { color: var(--color-text); }
+.staff-page-header { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+.staff-page-header > div:nth-child(2) { flex:1; }
+.staff-page-header h1 { margin:0; font-size:24px; }
+.staff-page-header p { margin:4px 0 0; color:var(--color-text-muted); }
+.staff-heading-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:13px; color:var(--color-primary); background:var(--color-primary-soft); }
+.staff-primary-button,.staff-secondary-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:9px; padding:10px 14px; color:#fff; background:var(--color-primary); font-weight:700; cursor:pointer; }
+.staff-primary-button:disabled { opacity:.55; cursor:not-allowed; }
+.staff-secondary-button { color:var(--color-primary); background:var(--color-primary-soft); }
+.staff-hotel-select { display:flex; align-items:center; gap:12px; margin:0 0 18px; font-weight:700; }
+.staff-hotel-select select { min-width:240px; padding:9px 12px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface); color:var(--color-text); }
+.staff-alert { margin-bottom:14px; padding:11px 14px; border-radius:9px; }
+.staff-alert-error { color:var(--color-danger-text); background:var(--color-danger-bg); }
+.staff-alert-success { color:var(--color-success-text); background:var(--color-success-bg); }
+.staff-department-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.staff-department-card { min-width:0; padding:18px; border:1px solid var(--color-border); border-radius:14px; background:var(--color-surface); box-shadow:var(--shadow-sm); }
+.staff-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; }
+.staff-status { padding:4px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+.staff-status.is-active { color:var(--color-success-text); background:var(--color-success-bg); }
+.staff-status.is-inactive { color:var(--color-warning-text); background:var(--color-warning-bg); }
+.staff-status.is-empty { color:var(--color-text-muted); background:var(--color-surface-muted); }
+.staff-department-card h3 { margin:16px 0 4px; }
+.staff-department-card p { margin:5px 0; color:var(--color-text-muted); overflow-wrap:anywhere; }
+.staff-department-card small { display:block; margin-top:12px; color:var(--color-text-muted); }
+.staff-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.staff-actions button { display:inline-flex; align-items:center; gap:5px; padding:7px 9px; border:1px solid var(--color-border); border-radius:7px; background:var(--color-surface); color:var(--color-text); cursor:pointer; font-size:12px; }
+.staff-actions .staff-delete { color:var(--color-danger-text); }
+.staff-modal-backdrop { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:18px; background:rgba(15,23,42,.48); }
+.staff-modal { width:min(100%,480px); max-height:90vh; overflow:auto; display:grid; gap:13px; padding:22px; border:1px solid var(--color-border); border-radius:16px; background:var(--color-surface); color:var(--color-text); box-shadow:var(--shadow-lg); }
+.staff-modal-header { display:flex; justify-content:space-between; align-items:flex-start; }
+.staff-modal-header h2 { margin:0; }
+.staff-modal-header p { margin:4px 0 0; color:var(--color-text-muted); }
+.staff-modal-header button { border:0; background:none; color:var(--color-text-muted); cursor:pointer; }
+.staff-modal label { display:grid; gap:6px; font-size:13px; font-weight:700; }
+.staff-modal input,.staff-modal select { width:100%; min-height:40px; padding:9px 11px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface); color:var(--color-text); }
+.staff-modal small { color:var(--color-text-muted); font-weight:400; }
+.staff-modal-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:6px; }
+.staff-modal-actions button:first-child { padding:9px 13px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface); color:var(--color-text); cursor:pointer; }
+.staff-loading { color:var(--color-text-muted); }
+@media(max-width:640px) { .staff-page-header { align-items:flex-start; flex-wrap:wrap; } .staff-page-header > div:nth-child(2) { min-width:calc(100% - 60px); } .staff-page-header > .staff-primary-button { width:100%; } .staff-hotel-select { align-items:stretch; flex-direction:column; } }

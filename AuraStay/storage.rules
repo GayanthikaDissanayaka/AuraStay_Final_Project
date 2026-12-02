@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// The app currently stores images via Cloudinary, not Firebase Storage, so
+// this bucket isn't actively used yet -- but it's provisioned and reachable,
+// so it needs real rules rather than being left on Firebase's wide-open
+// default. If you do start using Firebase Storage later (e.g. for guest
+// profile photos), scope a real path/role rule the same way firestore.rules
+// does, rather than widening this.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

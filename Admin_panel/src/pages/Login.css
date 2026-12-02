@@ -1,0 +1,475 @@
+/* Login – scoped to .login-page, colours from tokens.css
+   Laptop: photo panel + form side by side · phone: compact banner above the form */
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ---- Brand panel ------------------------------------------------------- */
+.login-page .login-brand {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-image: url("../../public/Login back.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.login-page .brand-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-hero-overlay);
+}
+
+.login-page .brand-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  padding: 40px 8%;
+  color: var(--color-hero-text);
+}
+
+.login-page .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.login-page .logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.login-page .logo-text h2 {
+  color: var(--color-hero-text);
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.login-page .logo-text span {
+  color: var(--color-hero-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.login-page .brand-message {
+  margin-top: auto;
+  max-width: 520px;
+}
+
+.login-page .eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-hero-muted);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.login-page .brand-message h1 {
+  color: var(--color-hero-text);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.login-page .brand-message h1 span {
+  color: var(--color-hero-muted);
+}
+
+.login-page .brand-description {
+  margin-top: var(--space-3);
+  color: var(--color-hero-muted);
+  font-size: var(--text-md);
+}
+
+.login-page .feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  margin-bottom: auto;
+}
+
+.login-page .feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.login-page .feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.login-page .brand-footer {
+  margin-top: var(--space-5);
+  color: var(--color-hero-muted);
+  font-size: var(--text-xs);
+}
+
+/* ---- Form panel -------------------------------------------------------- */
+.login-page .login-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-5);
+}
+
+.login-page .login-panel {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.login-page .login-heading {
+  margin-bottom: var(--space-5);
+}
+
+.login-page .welcome-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.login-page .welcome-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.login-page .small-heading {
+  color: var(--color-primary-soft-text);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.login-page .login-heading h2 {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.login-page .login-heading p:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.login-page .error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.login-page .error-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-danger-solid);
+  color: var(--color-text-inverse);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.login-page .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.login-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-page .form-group label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.login-page .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-page .field-icon {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.login-page .input-wrapper input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 64px 10px 40px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.login-page .input-wrapper input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.login-page .input-wrapper input:disabled {
+  background: var(--color-surface-muted);
+}
+
+.login-page .password-toggle {
+  position: absolute;
+  right: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.login-page .password-toggle:hover {
+  background: var(--color-primary-soft);
+}
+
+.login-page .forgot-password-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+
+.login-page .forgot-password-button {
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.login-page .forgot-password-button:hover {
+  text-decoration: underline;
+}
+
+.login-page .signin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.login-page .signin-button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.login-page .signin-button:disabled {
+  opacity: 0.7;
+}
+
+.login-page .signin-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.login-page .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-primary-border);
+  border-top-color: var(--color-text-inverse);
+  border-radius: 50%;
+  animation: login-spin 0.8s linear infinite;
+}
+
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-page .account-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.login-page .account-options p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.login-page .new-user-button,
+.login-page .register-hotel-button {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-soft-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.login-page .new-user-button:hover,
+.login-page .register-hotel-button:hover {
+  background: var(--color-surface-hover);
+}
+
+.login-page .security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.login-page .security-note svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-success-text);
+  flex-shrink: 0;
+}
+
+.login-page .security-note strong,
+.login-page .security-note span {
+  display: block;
+}
+
+.login-page .security-note strong {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+/* ---- Tablet ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .login-page .brand-content {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .login-page .login-section {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* ---- Phone: compact banner on top -------------------------------------- */
+@media (max-width: 700px) {
+  .login-page {
+    display: block;
+  }
+
+  .login-page .login-brand,
+  .login-page .brand-content {
+    min-height: 0;
+  }
+
+  .login-page .brand-content {
+    padding: var(--space-4) var(--page-gutter) var(--space-5);
+  }
+
+  .login-page .brand-message {
+    margin-top: var(--space-4);
+  }
+
+  .login-page .brand-message h1 {
+    font-size: var(--text-xl);
+  }
+
+  .login-page .brand-description {
+    font-size: var(--text-sm);
+  }
+
+  .login-page .feature-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .login-page .feature-item {
+    font-size: var(--text-xs);
+  }
+
+  .login-page .brand-footer {
+    margin-top: var(--space-3);
+  }
+
+  .login-page .login-section {
+    padding: 0 var(--page-gutter) var(--space-5);
+  }
+
+  .login-page .login-panel {
+    margin-top: calc(-1 * var(--space-4));
+    position: relative;
+    z-index: 3;
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+@media (max-width: 400px) {
+  .login-page .account-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

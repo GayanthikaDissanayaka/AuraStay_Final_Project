@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Data files are large — download from Colab, don't commit to git
+data/random_forest_model.joblib
+data/guest_profiles.csv
+data/training_interactions.csv
+data/tourism_places.csv
+data/model_meta.json
+data/backups/
